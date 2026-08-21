@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Baylor Raffle Entry</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="page">
+  <div class="sheet">
+
+    <div class="sheet-top">
+      <img class="logo" src="assets/logos/bsw-grapevine-horizontal-gray.jpg" alt="Baylor Scott &amp; White Medical Center Grapevine" />
+    </div>
+
+    <div class="motif" aria-hidden="true">
+      <svg viewBox="0 0 234 40" preserveAspectRatio="xMinYMid meet" role="presentation">
+        <polygon points="0,0 78,0 78,40 0,40" fill="#ffb71b" />
+        <polygon points="78,0 78,40 118,40" fill="#364248" />
+        <polygon points="78,0 156,0 156,40 118,40" fill="#007eb4" />
+        <polygon points="156,0 156,40 196,40" fill="#364248" />
+        <polygon points="156,0 234,0 194,40 196,40" fill="#3f9f90" />
+      </svg>
+    </div>
+
+    <main class="content">
+
+      <!-- STATE: entry form -->
+      <section id="formState" class="stage stage-form">
+        <div class="stage-head">
+          <h1 class="display raffle-title">Enter the Raffle</h1>
+          <p class="lead">Enter your name and Baylor email below. You can also earn 5 bonus entries by completing a short survey after you enter.</p>
+        </div>
+
+        <form id="entryForm" novalidate>
+          <div class="field" id="nameField">
+            <label for="nameInput">Name<span class="req"> *</span></label>
+            <input type="text" id="nameInput" placeholder="Jane Bear" autocomplete="name" required />
+            <div class="field-error" id="nameError">Please enter your name.</div>
+          </div>
+
+          <div class="field" id="emailField">
+            <label for="emailInput">Email<span class="req"> *</span></label>
+            <input type="email" id="emailInput" placeholder="jane_bear@baylor.edu" autocomplete="email" required />
+            <div class="field-error" id="emailError">Please enter a valid email.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">Enter Raffle</button>
+        </form>
+      </section>
+
+      <!-- STATE: already entered -->
+      <section id="alreadyState" class="stage hidden">
+        <h1 class="display raffle-title">Enter the Raffle</h1>
+        <div class="ds-card accent-blue">
+          <div class="ds-card-body">
+            <span class="badge badge-blue-soft">Already entered</span>
+            <h2>You're already in the running!</h2>
+            <p id="alreadyMessage">We found an entry for this email. One entry per person keeps things fair — good luck!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE: success + bonus offer (shown together, matching the design's combined stage) -->
+      <section id="successState" class="stage hidden">
+        <div class="stage-head stage-head-compact">
+          <span class="badge badge-green-solid">You're entered!</span>
+          <h1 class="display display-sm">Thanks, <span id="successName">friend</span>.</h1>
+          <p class="lead" id="successSub">Good luck. Want to boost your odds?</p>
+        </div>
+      </section>
+
+      <section id="bonusState" class="stage hidden">
+        <div class="ds-card accent-yellow">
+          <div class="ds-card-body">
+            <h2 style="font-size: 19px;">Want 5 bonus entries?</h2>
+            <p>We're gathering feedback on our ED and hospital experience from an EMS point of view. Takes about 2 minutes — one-time offer, worth 5 extra entries.</p>
+            <button class="btn btn-primary btn-lg btn-full" id="surveyBtn" style="margin-top: 4px;">Take the Survey</button>
+            <button class="btn btn-ghost" id="skipBonusBtn">No thanks, I'm good</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE: bonus confirmed (after returning from Qualtrics) -->
+      <section id="bonusConfirmedState" class="stage hidden">
+        <div class="stage-head stage-head-compact">
+          <span class="badge badge-green-solid">Bonus applied</span>
+          <h1 class="display display-sm">You've got 5 more entries.</h1>
+        </div>
+        <div class="ds-card accent-green">
+          <div class="ds-card-body">
+            <p>Thanks for completing the survey — your bonus entries are locked in. We'll announce the winner at the end of the month. Good luck!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATE: generic error -->
+      <section id="errorState" class="stage hidden">
+        <div class="alert">
+          <h2>Something went wrong</h2>
+          <p id="errorMessage">Please try again in a moment.</p>
+        </div>
+        <button class="btn btn-outline btn-md" id="retryBtn">Try again</button>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<footer>Baylor University · Questions? Contact the event organizer.</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
